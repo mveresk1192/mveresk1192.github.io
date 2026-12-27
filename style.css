@@ -1,0 +1,816 @@
+/* ПОДКЛЮЧАЕМ ОФИЦИАЛЬНЫЙ КНИЖНЫЙ ШРИФТ ОТ ЯНДЕКСА */
+@import url('https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Применяем красивый шрифт ко всему сайту */
+body, html { 
+    height: 100%; 
+    width: 100%; 
+    font-family: 'Literata', 'Georgia', serif; 
+    background: #0f172a; 
+    color: #f8fafc; 
+    overflow-x: hidden; 
+}
+
+/* ГЛАВНАЯ СТРАНИЦА-ВИЗИТКА */
+.main-screen { 
+    min-height: 100vh !important; 
+    width: 100% !important; 
+    display: flex !important; 
+    flex-direction: column !important; 
+    justify-content: flex-start !important; /* Начинаем сверху */
+    align-items: center !important;     /* СТРОГО ПО ЦЕНТРУ по горизонтали */
+    padding: 40px 20px !important; 
+    margin: 0 auto !important;          /* Центрируем сам блок на больших мониторах */
+}
+
+.profile-container { max-width: 1000px; width: 100%; display: flex; flex-direction: row; gap: 40px; align-items: center; margin-bottom: 40px; }
+.author-photo { width: 250px; height: 350px; background: #1e293b; border: 2px solid rgba(255,255,255,0.1); border-radius: 16px; display: flex; justify-content: center; align-items: center; color: #64748b; flex-shrink: 0; font-size: 0.9rem; text-align: center;}
+.author-info {
+    text-align: center !important; /* Центрируем тексты */
+}
+
+.books-section {
+    max-width: 1000px !important; 
+    width: 100% !important; 
+    text-align: center !important;  /* Центрируем заголовок книг */
+    margin: 40px auto 0 auto !important; 
+}
+
+.epigraph { font-style: italic; line-height: 1.6; color: #cbd5e1; padding-left: 20px; border-left: 3px solid #38bdf8; margin-bottom: 30px; white-space: pre-line; max-width: 500px; }
+.presentation { font-size: 1.2rem; color: #38bdf8; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+
+.books-section { max-width: 1000px; width: 100%; text-align: center; margin-top: 20px; }
+.books-section h2 { font-size: 1.6rem; margin-bottom: 40px; font-weight: normal; color: #94a3b8; }
+
+/* ПОЛКА С 3D КНИГАМИ */
+.books-shelf { display: flex; gap: 50px; justify-content: center; flex-wrap: wrap; list-style: none; perspective: 1000px; }
+
+.shelf-book { 
+    width: 180px; 
+    height: 260px; 
+    position: relative; 
+    transform-style: preserve-3d; 
+    transition: transform 0.5s ease; 
+    box-shadow: 5px 15px 30px rgba(0,0,0,0.5); 
+    border-radius: 4px 12px 12px 4px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: flex-end; 
+    align-items: center; 
+    text-align: center; 
+    padding: 15px; 
+    color: #ffffff; 
+    border-left: 6px solid rgba(0,0,0,0.4); 
+    text-decoration: none; 
+    overflow: hidden; 
+}
+
+.shelf-book img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.shelf-book h3, .shelf-book p { position: relative; z-index: 3; }
+.shelf-book h3 { font-size: 1.3rem; font-weight: normal; margin-bottom: 5px; text-shadow: 1px 2px 4px rgba(0,0,0,0.8); }
+.shelf-book p { font-size: 0.8rem; opacity: 0.85; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+.shelf-book:hover { transform: rotateY(-20deg) translateZ(10px); box-shadow: 15px 20px 40px rgba(0,0,0,0.6); }
+
+/* ЭКРАН СТРАНИЦЫ КНИГИ */
+.book-page-screen { min-height: 100vh; width: 100%; background: #0b0f19; display: flex; justify-content: center; align-items: center; flex-direction: column; padding: 60px 20px 20px 20px; position: relative; }
+.back-btn { position: absolute; top: 20px; left: 20px; background: #ef4444; border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: bold; transition: all 0.2s; text-decoration: none; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); }
+.back-btn:hover { background: #dc2626; transform: translateY(-1px); }
+
+.book-layout { display: flex; width: 95%; max-width: 1200px; height: 85vh; max-height: 700px; background: #fcfaf2; border-radius: 12px; box-shadow: 0 30px 70px rgba(0,0,0,0.7); color: #2c2520; }
+.book-side { width: 50%; height: 100%; overflow-y: auto; }
+.book-side.left { border-right: 1px solid rgba(0,0,0,0.12); border-radius: 12px 0 0 12px; box-shadow: inset -15px 0 20px rgba(0,0,0,0.02); background: #fbf9f0; padding: 45px 35px; }
+.book-side.right { border-radius: 0 12px 12px 0; box-shadow: inset 15px 0 20px rgba(0,0,0,0.02); position: relative; }
+
+.book-side.left .poem-title { font-size: 1.5rem; text-align: center; margin-bottom: 25px; font-weight: bold; color: #4a3b32; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 10px; }
+.toc-list { list-style: none; margin-top: 15px; }
+.toc-item { padding: 12px 8px; border-bottom: 1px dashed rgba(0,0,0,0.1); display: flex; justify-content: space-between; font-size: 14px !important; transition: all 0.2s; color: #3d332a; text-decoration: none; }
+.toc-item:hover { color: #38bdf8; font-weight: bold; padding-left: 12px; }
+
+pre.poem-block { font-size: 16px !important; line-height: 1.8 !important; white-space: pre-wrap !important; color: #3d332a !important; font-family: 'Literata', 'Georgia', serif !important; text-align: center !important; padding: 45px 35px !important; }
+pre.poem-block h3 { font-size: 18px !important; font-weight: bold !important; font-style: italic !important; margin: 0 0 25px 0 !important; color: #4a3b32 !important; display: block !important; text-align: center !important; }
+.shelf-book, .back-btn, .toc-item { cursor: pointer !important; }
+
+.text-epigraph { padding: 45px 35px !important; display: block; }
+.text-epigraph .poem-text { font-style: italic !important; text-align: right !important; margin-top: 40px !important; line-height: 1.8 !important; white-space: pre-line !important; color: #3d332a !important; }
+
+#book_content div img, #book_content img, .page-img { width: auto !important; max-width: 100% !important; height: auto !important; max-height: 80vh !important; object-fit: contain !important; display: block !important; margin: 0 auto !important; }
+#book_content div[id^="b1_p"] { width: 100% !important; height: 100% !important; padding: 10px !important; }
+
+/* ========================================================
+   СОХРАНЕНИЕ КНИЖНОГО РАЗВОРОТА НА ПЛАНШЕТАХ (от 768px до 1100px)
+   ======================================================== */
+@media screen and (max-width: 1100px) and (min-width: 769px) {
+    .book-layout { width: 98% !important; height: 90vh !important; max-height: 900px !important; }
+    .book-side.left { padding: 25px 15px !important; }
+    .toc-item { padding: 8px 4px !important; font-size: 13px !important; }
+    pre.poem-block { padding: 25px 15px !important; font-size: 14px !important; line-height: 1.6 !important; }
+    pre.poem-block h3 { text-align: center !important; }
+    .text-epigraph { padding: 25px 15px !important; }
+}
+
+/* ПЕРЕКЛЮЧЕНИЕ В СВИТОК ДЛЯ ВЕРТИКАЛЬНОГО РЕЖИМА И ТЕЛЕФОНОВ (Меньше 768px) */
+@media screen and (max-width: 768px) {
+    body, html { overflow-y: auto !important; height: auto !important; }
+    .profile-container { flex-direction: column !important; text-align: center; gap: 20px; padding: 0 10px !important; }
+    .epigraph { margin: 0 auto 20px auto; border-left: none !important; border-top: 3px solid #38bdf8; padding-left: 0 !important; padding-top: 15px; max-width: 100% !important; width: 100% !important; text-align: center !important; font-size: 1rem !important; line-height: 1.5 !important; }
+    .books-shelf { gap: 30px !important; padding: 0 10px; }
+    .shelf-book { width: 160px !important; height: 230px !important; padding: 10px !important; }
+    .shelf-book h3 { font-size: 1.1rem !important; }
+    .book-page-screen { padding: 80px 10px 30px 10px !important; height: auto !important; }
+    .book-layout { flex-direction: column !important; width: 100% !important; height: auto !important; max-height: none !important; }
+    .book-side { width: 100% !important; height: auto !important; overflow-y: visible !important; }
+    .book-side.left { border-right: none !important; border-bottom: 2px solid rgba(0,0,0,0.08) !important; border-radius: 12px 12px 0 0 !important; padding: 25px 20px !important; }
+    .book-side.right { border-radius: 0 0 12px 12px !important; padding: 0 !important; }
+    #book_content div img, #book_content img, .page-img { width: 100% !important; max-height: none !important; height: auto !important; }
+    pre.poem-block { padding: 25px 15px !important; font-size: 15px !important; }
+    .back-to-toc { display: block !important; }
+    .author-photo { width: 220px !important; height: 300px !important; margin: 0 auto !important; }
+    .author-info { width: 100% !important; text-align: center !important; }
+    .author-info h1 { font-size: 2rem !important; text-align: center !important; margin-bottom: 15px !important; }
+    .presentation { font-size: 1rem !important; text-align: center !important; }
+    .site-footer { flex-direction: column !important; gap: 25px !important; margin-top: 50px !important; padding-bottom: 20px !important; }
+    .footer-left-side { text-align: center !important; }
+    .designer-card-tooltip { right: 50% !important; transform: translateX(50%) translateY(10px) !important; bottom: 145% !important; }
+    .designer-logo-container:hover .designer-card-tooltip, .designer-logo-container.active .designer-card-tooltip { visibility: visible !important; opacity: 1 !important; transform: translateX(50%) translateY(0) !important; }
+    .designer-logo-container:hover .designer-feather-logo, .designer-logo-container.active .designer-feather-logo { opacity: 1 !important; transform: translateY(-2px) scale(1.05) !important; }
+    .audio-track { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; padding: 15px !important; }
+    .audio-track audio { width: 100% !important; }
+    .main-audio-title { font-size: 1.8rem !important; }
+    .ai-credits-minimal { margin-top: 35px !important; font-size: 0.78rem !important; padding: 0 15px !important; }
+}
+
+/* Специфичные правки для самых узких экранов (Меньше 480px) */
+@media screen and (max-width: 480px) {
+    .author-info h1 { font-size: 1.8rem !important; }
+    /* правильные вертикальные пропорции 3D-книги */
+    .shelf-book { width: 150px !important; height: 215px !important; }
+}
+
+/* Включаем кнопку только в вертикальном режиме скролла */
+@media screen and (max-width: 768px) {
+    .back-to-toc { display: block !important; }
+    /* ========================================================
+       ГЛАВНАЯ СТРАНИЦА НА СМАРТФОНЕ
+       ======================================================== */
+    /* Выстраиваем фото и текст строго друг под другом */
+    .profile-container {
+        flex-direction: column !important;
+        gap: 20px !important;
+        text-align: center !important;
+        padding: 0 10px !important;
+    }
+
+    /* Делаем фото чуть компактнее для телефона и центруем */
+    .author-photo {
+        width: 220px !important;
+        height: 300px !important;
+        margin: 0 auto !important;
+    }
+
+    /* Отрезаем жесткие привязки у заголовка и выравниваем по центру */
+    .author-info {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .author-info h1 {
+        font-size: 2rem !important; /* Уменьшаем размер имени, чтобы оно не разрывало экран */
+        text-align: center !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* Текст эпиграфа раскрываем на всю ширину */
+    .epigraph {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        border-left: none !important; 
+        text-align: center !important;
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+        margin: 0 auto 20px auto !important;
+    }
+    
+    .presentation {
+        font-size: 1rem !important;
+        text-align: center !important;
+    }
+}
+
+/* ========================================================
+   ЖЕСТКИЙ ЗАПРЕТ ВЫДЕЛЕНИЯ И КОПИРОВАНИЯ
+   ======================================================== */
+body {
+    -webkit-user-select: none !important; 
+    -moz-user-select: none !important;    
+    -ms-user-select: none !important;     
+    user-select: none !important;         
+}
+.author-photo img, .shelf-book img, .book-side img {
+    -webkit-touch-callout: none !important; 
+    -webkit-user-drag: none !important;     
+    user-drag: none !important;
+    pointer-events: none !important;        
+}
+/* Специальный отступ для возвратной кнопки под картинками-страницами */
+.back-to-toc.img-back-btn {
+    margin-top: 20px !important;
+    padding-top: 15px !important;
+    padding-bottom: 25px !important; /* отступ снизу */
+    border-top: 1px dashed rgba(0,0,0,0.08) !important;
+}
+.audio-invite {
+    font-style: italic !important;
+    color: #94a3b8 !important;
+    margin-top: 20px !important;
+    font-size: 1.05rem !important;
+}
+
+.songs-link-btn {
+    display: inline-block !important;
+    margin-top: 15px !important;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    color: #38bdf8 !important;
+    padding: 10px 20px !important;
+    border-radius: 30px !important;
+    text-decoration: none !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 1px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+}
+
+.songs-link-btn:hover {
+    background: #38bdf8 !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ========================================================
+   СТИЛИ ДЛЯ СТРАНИЦЫ ПЕСЕН 
+   ======================================================== */
+.main-audio-title { font-size: 2.5rem; color: #ffffff; margin-bottom: 5px; font-weight: normal; }
+.audio-subtitle { font-style: italic; color: #38bdf8; margin-bottom: 35px; font-size: 1.2rem; }
+
+.audio-section { max-width: 750px; width: 100%; text-align: center; margin: 0 auto; padding: 0 10px; }
+.audio-playlist { display: flex; flex-direction: column; gap: 15px; background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.audio-track { display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.6); padding: 12px 20px; border-radius: 12px; gap: 20px; }
+.track-info { display: flex; align-items: center; gap: 12px; color: #ffffff; font-size: 1.05rem; }
+.audio-track audio { height: 36px; width: 280px; }
+
+/* Адаптивность для мобилок */
+@media screen and (max-width: 768px) {
+    .audio-track { flex-direction: column; align-items: flex-start; gap: 10px; padding: 15px; }
+    .audio-track audio { width: 100%; }
+    .main-audio-title { font-size: 1.8rem; }
+}
+/* ========================================================
+   КНОПОКИ «К СОДЕРЖАНИЮ»
+   ======================================================== */
+
+/* 1. На ПК (экраны больше 1100px) полностью скрываем эти кнопки */
+@media screen and (min-width: 1101px) {
+    .back-to-toc, .img-back-btn {
+        display: none !important;
+    }
+}
+
+/* 2. На планшетах и телефонах (экраны 1100px и меньше) правильно их оформляем */
+@media screen and (max-width: 1100px) {
+    .back-to-toc {
+        display: block !important;       /* Переводим в блочный режим, чтобы уйти со строки стиха */
+        text-align: center !important;   /* Жестко центрируем текст */
+        margin: 30px auto 10px auto !important; /* Делаем красивый отступ сверху (30px) от текста */
+        width: fit-content !important;   /* Чтобы рамка или область клика не растягивалась на весь экран */
+    }
+
+    /* 3. Исправление для страниц, где показываются КАРТИНКИ */
+    #book_content div:has(img) {
+        display: flex !important;        /* Включаем флекс-контейнер */
+        flex-direction: column !important; /* Выстраиваем картинку и кнопку строго друг под другом */
+        align-items: center !important;  /* Центрируем все элементы внутри по горизонтали */
+    }
+
+    /* Дополнительный отступ для кнопки именно под картинкой */
+    .back-to-toc.img-back-btn {
+        margin-top: 25px !important;     /* Делаем явный отступ от нижнего края картинки */
+        display: block !important;
+        text-align: center !important;
+    }
+}
+/* ========================================================
+   СТИЛИ ДЛЯ КРАСИВОГО МОДАЛЬНОГО ОКНА ВВОДА КОДА
+   ======================================================== */
+#custom-code-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(15, 23, 42, 0.85) !important; /* Размытый темный фон сайта */
+    backdrop-filter: blur(8px) !important;       /* Эффект матового стекла */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 999999 !important;                  /* Поверх всех элементов */
+    animation: fadeInModal 0.3s ease forwards;
+}
+
+.code-modal-content {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.2) !important;
+    border-radius: 16px !important;
+    padding: 35px 30px !important;
+    max-width: 400px !important;
+    width: 90% !important;
+    text-align: center !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+}
+
+.code-modal-content h3 {
+    color: #ffffff !important;
+    font-size: 1.25rem !important;
+    font-weight: normal !important;
+    letter-spacing: 0.5px !important;
+    margin-bottom: 20px !important;
+    font-family: 'Literata', 'Georgia', serif !important;
+}
+
+#book-secret-code {
+    width: 100% !important;
+    padding: 12px 16px !important;
+    background: #0f172a !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    text-align: center !important;
+    outline: none !important;
+    margin-bottom: 25px !important;
+    transition: all 0.3s ease !important;
+    -webkit-user-select: text !important; /* Разрешаем ввод текста */
+    user-select: text !important;
+}
+
+#book-secret-code:focus {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3) !important;
+}
+
+.code-modal-buttons {
+    display: flex !important;
+    gap: 15px !important;
+    justify-content: center !important;
+}
+
+.code-modal-buttons button {
+    padding: 10px 25px !important;
+    border-radius: 30px !important;
+    font-size: 0.95rem !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    font-weight: bold !important;
+    width: 120px !important;
+}
+
+#code-btn-ok {
+    background: #38bdf8 !important;
+    border: 1px solid #38bdf8 !important;
+    color: #0f172a !important;
+}
+
+#code-btn-ok:hover {
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5) !important;
+    transform: translateY(-1px) !important;
+}
+
+#code-btn-cancel {
+    background: transparent !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
+    color: #ef4444 !important;
+}
+
+#code-btn-cancel:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: #ef4444 !important;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+/* ========================================================
+   АУТЕНТИЧНЫЕ ТЕМНЫЕ СТИЛИ ДЛЯ КИНОТЕАТРА 
+   ======================================================== */
+.video-container-box {
+    max-width: 600px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 20px 10px;
+}
+
+.video-card-layout {
+    width: 100%;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 10px 0;
+    box-sizing: border-box;
+}
+
+.video-menu-dark {
+    background: rgba(30, 41, 59, 0.4) !important; 
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 16px !important;
+    padding: 25px !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4) !important;
+}
+
+.video-menu-dark .toc-item {
+    color: #cbd5e1 !important;
+    border-bottom: 1px dashed rgba(255,255,255,0.1) !important;
+}
+
+.video-menu-dark .toc-item:hover {
+    color: #38bdf8 !important;
+}
+
+.video-item-block {
+    display: none; /* Скрыты на старте */
+    width: 100%;
+    text-align: center;
+}
+
+.back-to-list-btn {
+    display: inline-block !important;
+    margin-top: 30px !important;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    color: #38bdf8 !important;
+    padding: 12px 28px !important;
+    border-radius: 30px !important;
+    cursor: pointer !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.5px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+}
+
+.back-to-list-btn:hover {
+    background: #38bdf8 !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4) !important;
+    transform: translateY(-1px) !important;
+}
+.epigraph-image-wrapper {
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 10px !important;
+}
+/* ========================================================
+   СТИЛИ ДЛЯ СУБТИТРА КНИГ И ВСПЛЫВАЮЩЕГО ОКНА КОНТАКТОВ
+   ======================================================== */
+.books-subtitle {
+    font-style: italic !important;
+    font-size: 0.95rem !important;
+    color: #94a3b8 !important;
+    margin-top: -30px !important;
+    margin-bottom: 40px !important;
+    text-align: center !important;
+}
+
+/* Контейнер для фиксации положения подсказки */
+.author-tooltip-container {
+    position: relative !important;
+    display: inline-block !important;
+}
+
+/* Ссылка-триггер "автору" */
+.tooltip-trigger {
+    color: #38bdf8 !important;
+    text-decoration: underline dashed !important;
+    cursor: pointer !important;
+    font-weight: bold !important;
+    font-style: normal !important;
+    transition: color 0.2s ease !important;
+}
+
+.tooltip-trigger:hover {
+    color: #7dd3fc !important;
+}
+
+/* Всплывающее окно контактов */
+.author-contact-tooltip {
+    display: block !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    position: absolute !important;
+    bottom: 130% !important; /* Появляется строго над словом */
+    left: 50% !important;
+    transform: translateX(-50%) translateY(10px) !important;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    width: 220px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+    z-index: 100 !important;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* Стрелочка внизу окошка */
+.author-contact-tooltip::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    margin-left: -6px !important;
+    border-width: 6px !important;
+    border-style: solid !important;
+    border-color: #0f172a transparent transparent transparent !important;
+}
+
+/* Магия наведения: показываем окно */
+.author-tooltip-container:hover .author-contact-tooltip {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+/* Заголовок внутри окошка */
+.author-contact-tooltip strong {
+    display: block !important;
+    font-size: 0.85rem !important;
+    color: #ffffff !important;
+    margin-bottom: 10px !important;
+    font-style: normal !important;
+    font-family: 'Literata', serif !important;
+}
+
+/* Кнопка отправки email */
+.tooltip-email-btn {
+    display: block !important;
+    background: rgba(56, 189, 248, 0.1) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4) !important;
+    color: #38bdf8 !important;
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    font-size: 0.85rem !important;
+    font-style: normal !important;
+    font-weight: bold !important;
+    transition: all 0.2s ease !important;
+    text-align: center !important;
+}
+
+.tooltip-email-btn:hover {
+    background: #38bdf8 !important;
+    color: #0f172a !important;
+}
+
+/* Корректировка для смартфонов, чтобы окно не улетало за экран */
+@media screen and (max-width: 768px) {
+    .books-subtitle {
+        margin-top: -25px !important;
+        margin-bottom: 30px !important;
+        padding: 0 15px !important;
+    }
+    .author-contact-tooltip {
+        bottom: 140% !important;
+        width: 200px !important;
+    }
+}
+/* ========================================================
+   СТИЛИ ДЛЯ ФУТЕРА С ЛОГОТИПОМ И АВАТАРКОЙ
+   ======================================================== */
+.site-footer {
+    width: 100% !important;
+    max-width: 1000px !important;
+    margin: 80px auto 0 auto !important; /* Центрируем футер на странице */
+    padding: 25px 10px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    display: flex !important;
+    justify-content: space-between !important; 
+    align-items: center !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+}
+
+.footer-left-side {
+    text-align: left !important;
+}
+
+.footer-right-side {
+    position: relative !important;
+}
+
+/* Контейнер логотипа для контроля положения подсказки */
+.designer-logo-container {
+    position: relative !important;
+    display: inline-block !important;
+    cursor: pointer !important;
+    pointer-events: auto !important; /* Разрешаем любые события мыши */
+}
+
+/* Стилизация самого логотипа-пера */
+.designer-feather-logo {
+    width: auto !important;
+    height: 45px !important; /* Аккуратная высота пера в углу */
+    object-fit: contain !important;
+    opacity: 0.6 !important; 
+    transition: all 0.3s ease !important;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3)) !important;
+    display: block !important;
+    pointer-events: auto !important; /* Жестко разрешаем наведение, перебивая глобальный запрет */
+}
+
+.designer-logo-container:hover .designer-feather-logo, .designer-logo-container.active .designer-feather-logo {
+    opacity: 1 !important; 
+    transform: translateY(-2px) scale(1.05) !important;
+}
+
+/* Всплывающая карточка разработчика */
+.designer-card-tooltip {
+    display: block !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    position: absolute !important;
+    
+    /* ИСПРАВЛЕНИЕ: Прижимаем окно вплотную к перу, чтобы убрать пустоту */
+    bottom: 100% !important; 
+    right: 0 !important;      
+    
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.25) !important;
+    border-radius: 14px !important;
+    
+    /* ИСПРАВЛЕНИЕ: Безопасная внутренняя подушка, чтобы мышка не теряла окно */
+    padding: 18px 15px !important; 
+    
+    width: 260px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6) !important;
+    z-index: 9999 !important; /* ПОДНЯЛИ СЛОЙ, чтобы плееры на аудио/видео страницах не перекрывали окно */
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    
+    /* ИСПРАВЛЕНИЕ: Небольшой стартовый сдвиг для красивой анимации появления */
+    transform: translateY(5px) !important; 
+    
+    /* Жестко разрешаем любые события мыши внутри окна */
+    pointer-events: auto !important; 
+}
+
+/* Показываем карточку при наведении и при мобильном клике */
+.designer-logo-container:hover .designer-card-tooltip, .designer-logo-container.active .designer-card-tooltip {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important; /* Окно плавно опускается к перу */
+}
+
+/* Разметка внутри карточки (аватарка + текст рядом) */
+.designer-tooltip-content {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+}
+
+/* Круглая аватарка */
+.designer-tooltip-avatar {
+    width: 55px !important;
+    height: 55px !important;
+    border-radius: 50% !important; /* Идеальный круг */
+    border: 2px solid #38bdf8 !important; /* Голубое ИИ-свечение вокруг авы */
+    object-fit: cover !important; /* Защита от сплющивания фото */
+    flex-shrink: 0 !important;
+    display: block !important;
+}
+
+.designer-tooltip-text {
+    text-align: left !important;
+}
+
+.designer-tooltip-text strong {
+    display: block !important;
+    color: #ffffff !important;
+    font-size: 0.95rem !important;
+    font-weight: normal !important;
+    margin-bottom: 3px !important;
+    font-family: 'Literata', serif !important;
+}
+
+.designer-tooltip-text span {
+    display: block !important;
+    color: #94a3b8 !important;
+    font-size: 0.8rem !important;
+    font-style: italic !important;
+}
+
+/* ========================================================
+   АДАПТИВНОСТЬ ДЛЯ СМАРТФОНОВ (Меньше 768px)
+   ======================================================== */
+@media screen and (max-width: 768px) {
+    .site-footer {
+        flex-direction: column !important; 
+        gap: 25px !important;
+        margin-top: 50px !important;
+        padding-bottom: 20px !important;
+    }
+    
+    .footer-left-side {
+        text-align: center !important;
+    }
+    
+    /* Центрируем всплывающую карточку на экранах телефонов */
+    .designer-card-tooltip {
+        right: 50% !important;
+        transform: translateX(50%) translateY(10px) !important;
+        bottom: 145% !important;
+    }
+    
+    .designer-logo-container:hover .designer-card-tooltip, .designer-logo-container.active .designer-card-tooltip {
+        transform: translateX(50%) translateY(0) !important;
+    }
+}
+
+/* ========================================================
+   СТИЛИ ДЛЯ АВТОРСТВА ГЕНЕРАЦИИ ПЕСЕН
+   ======================================================== */
+.ai-credits-minimal {
+    margin-top: 50px !important;
+    font-size: 0.85rem !important;       /* Деликатный размер */
+    color: #cbd5e1 !important;           /* Красивый мягкий белый цвет (светло-серый серебристый) */
+    opacity: 0.9 !important;             /* Хорошая видимость, текст теперь легко читается */
+    font-style: italic !important;        /* Курсив */
+    letter-spacing: 0.5px !important;
+    text-align: center !important;
+    width: 100% !important;
+    line-height: 1.6 !important;
+}
+
+/* Адаптивность для мобильных экранов */
+@media screen and (max-width: 768px) {
+    .ai-credits-minimal {
+        margin-top: 35px !important;
+        font-size: 0.78rem !important;
+        padding: 0 15px !important;
+    }
+}
+/* ========================================================
+   ОБНОВЛЕННАЯ СЕТКА ДЛЯ ВСПЛЫВАЮЩЕЙ КАРТОЧКИ
+   ======================================================== */
+.designer-tooltip-content {
+    display: flex !important;
+    flex-direction: row !important;  /* Аватарка слева, контент справа */
+    align-items: center !important;
+    gap: 15px !important;
+    width: 100% !important;
+}
+
+.designer-tooltip-text {
+    display: flex !important;
+    flex-direction: column !important; /* Имя сверху, должность снизу */
+    align-items: flex-start !important;
+    text-align: left !important;
+    flex-grow: 1 !important;
+}
+
+/* ========================================================
+   СОЦИАЛЬНЫЙ РЯД (ЖЕСТКАЯ ДИРЕКТИВА В ОДНУ СТРОКУ)
+   ======================================================== */
+.designer-social-row {
+    display: flex !important;
+    flex-direction: row !important;     /* СТРОГО СЛЕВА НАПРАВО */
+    flex-wrap: nowrap !important;       /* КАТЕГОРИЧЕСКИ ЗАПРЕЩАЕМ ПЕРЕНОС */
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 10px !important;               /* Расстояние между кружками */
+    margin-top: 6px !important;
+    width: 120px !important;            /* Задаем жесткую ширину, чтобы точно влезли два значка */
+}
+
+.tooltip-social-btn {
+    display: inline-flex !important;    /* Строчно-блочный флекс */
+    justify-content: center !important;
+    align-items: center !important;
+    width: 30px !important;             /* Чуть-чуть компактнее */
+    height: 30px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 50% !important;
+    transition: all 0.25s ease-in-out !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;          /* Запрещаем кнопкам сжиматься */
+}
+
+/* Цвета иконок по умолчанию */
+.tooltip-social-btn.tg-color svg { fill: #38bdf8 !important; }
+.tooltip-social-btn.yt-color svg { fill: #ef4444 !important; }
+
+/* Эффекты при наведении */
+.tooltip-social-btn.tg-color:hover { background: #38bdf8 !important; border-color: #38bdf8 !important; }
+.tooltip-social-btn.tg-color:hover svg { fill: #0f172a !important; }
+
+.tooltip-social-btn.yt-color:hover { background: #ef4444 !important; border-color: #ef4444 !important; }
+.tooltip-social-btn.yt-color:hover svg { fill: #0f172a !important; }
