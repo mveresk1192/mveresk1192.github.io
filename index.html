@@ -4,22 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мария Вереск — Мир Поэзии</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🌿</text></svg>">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
-<body oncontextmenu="return false;" onkeydown="if ((event.ctrlKey && event.keyCode === 67) || (event.ctrlKey && event.keyCode === 85)) return false;">
-
+<body>
     <div class="main-screen">
         <div class="profile-container">
-           <div class="author-photo">
-            <img src="img/mv.png" alt="Мария Вереск" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px;">
+            <div class="author-photo">
+                <img src="img/mv.png" alt="Мария Вереск" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px;">
             </div>
             <div class="author-info">
                 <h1>Мария Вереск 🌿1192</h1><br>
                 <div class="epigraph">Скажи уже правду! Довольно
-                Себя истязать игрой!
-                Любые "боюсь" и "больно" -
-                Не повод не быть собой.</div>
+Себя истязать игрой!
+Любые "боюсь" и "больно" -
+Не повод не быть собой.</div>
                 <div class="presentation">Мир Поэзии</div>
                 <p class="audio-invite">Поэзия, обретшая музыкальное звучание...</p>
                 <a href="songs.html" class="songs-link-btn">🎧 Слушать песни на стихи</a>
@@ -27,89 +25,66 @@
             </div>
         </div>
 
-<div class="afisha-trigger-wrap">
-    <button type="button" class="songs-link-btn afisha-btn" onclick="openAfishaModal()">
-        📅 Афиша ближайших встреч
-    </button>
-</div>
+        <div class="afisha-trigger-wrap">
+            <button type="button" class="songs-link-btn afisha-btn" onclick="openAfishaModal()">
+                📅 Афиша ближайших встреч
+            </button>
+        </div>
 
-<div id="afisha-modal" class="afisha-modal" onclick="closeAfishaModal(event)">
-    <div class="afisha-modal-box">
-        <button type="button" class="afisha-close-btn" onclick="closeAfishaModal(event)">&times;</button>
-        <img src="img/afisha.jpg" alt="Афиша" class="afisha-poster-img">
-    </div>
-</div>
-
-                <div class="books-section">
+        <div class="books-section">
             <h2>Выберите книгу для чтения:</h2>
             <p class="books-subtitle">
-                За кодами для прочтения книг обратитесь к 
+                За кодами для прочтения книг обратитесь к
                 <span class="author-tooltip-container">
                     <span class="tooltip-trigger">автору</span>
                     <span class="author-contact-tooltip">
                         <strong>Контакты Марии:</strong>
-                        <a href="mailto:m.veresk2810@mail.ru?subject=Код доступа к книге" class="tooltip-email-btn">✉ Написать на почту</a>
+                        <a href="mailto:mveresk1192@gmail.com" class="tooltip-email-btn">✉ Написать на почту</a>
                     </span>
                 </span>
             </p>
-            
+
             <div class="books-shelf">
-               
-                <a class="shelf-book" title="Читать книгу «Раунд»" onclick="checkCode('book1.html', 'РАУНД2021')">
-                    <img src="img/Raund.jpg" alt="Код достоверности" class="book-cover">
+                <a class="shelf-book" href="book1.html">
+                    <img src="img/Raund.jpg" alt="Раунд">
                 </a>
-                
-                <a class="shelf-book" title="Читать книгу «Код Достоверности»" onclick="checkCode('book2.html', 'КОД2023')">
-                    <img src="img/KodDostover2023.jpg" alt="Код достоверности" class="book-cover">
+                <a class="shelf-book" href="book2.html">
+                    <img src="img/KodDostover2023.jpg" alt="Код достоверности">
                 </a>
-                
-                <a class="shelf-book" title="Читать книгу «Заповедная Зона»" onclick="checkCode('book3.html', 'ЗОНА2024')">
-                    <img src="img/Zona.jpg" alt="Заповедная Зона" class="book-cover">
+                <a class="shelf-book" href="book3.html">
+                    <img src="img/Zona.jpg" alt="Заповедная Зона">
                 </a>
             </div>
         </div>
-    </div>
-    <footer class="site-footer">
+
+        <footer class="site-footer">
             <div class="footer-left-side">
-                <p class="footer-copyright">© М.Вереск 🌿1192</p>
+                <p style="color: #64748b; font-size: 0.9rem;">© М.Вереск 🌿1192</p>
             </div>
-            
             <div class="footer-right-side">
                 <div class="designer-logo-container">
-                    <!-- Сам логотип-перо -->
                     <img src="img/arete.png" alt="Arete Logo" class="designer-feather-logo">
-                    
-                    <!-- Правильный HTML-комментарий: Всплывающее окно с аватаркой и текстом -->
                     <div class="designer-card-tooltip">
                         <div class="designer-tooltip-content">
-                            <!-- аватарка -->
                             <img src="img/ava-arete.jpg" alt="Екатерина Арете" class="designer-tooltip-avatar">
-                            
-                            <!-- Текстовый блок (теперь только для текста) -->
                             <div class="designer-tooltip-text">
                                 <strong>Екатерина Арете</strong>
                                 <span>Разработчик сайта</span>
-                                
-                                <!-- ОТДЕЛЬНЫЙ КОНТЕЙНЕР ДЛЯ ЗНАЧКОВ -->
-                                <div class="designer-social-row">
-                                    <a href="https://tglink.ru/arete_23" target="_blank" class="tooltip-social-btn tg-color" title="Написать в Telegram">
-                                        <svg viewBox="0 0 24 24" width="18" height="18">
-                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.94-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
-                                        </svg>
-                                    </a>
-                                    <a href="https://youtube.com/@arete_23" target="_blank" class="tooltip-social-btn yt-color" title="Открыть YouTube">
-                                        <svg viewBox="0 0 32 32" width="18" height="18">
-                                            <path d="M29.41,9.26a3.5,3.5,0,0,0-2.47-2.47C24.76,6.2,16,6.2,16,6.2s-8.76,0-10.94.59A3.5,3.5,0,0,0,2.59,9.26,36.13,36.13,0,0,0,2,16a36.13,36.13,0,0,0,.59,6.74,3.5,3.5,0,0,0,2.47,2.47C7.24,25.8,16,25.8,16,25.8s8.76,0,10.94-.59a3.5,3.5,0,0,0,2.47-2.47A36.13,36.13,0,0,0,30,16,36.13,36.13,0,0,0,29.41,9.26ZM13.2,20.2V11.8L20.47,16Z"/>
-                                        </svg>
-                                    </a>
-                                </div>
                             </div>
-                            
                         </div>
                     </div>
                 </div>
             </div>
         </footer>
-<script src="script.js"></script>
+    </div>
+
+    <div id="afisha-modal" class="afisha-modal" onclick="closeAfishaModal(event)">
+        <div class="afisha-modal-box">
+            <button type="button" class="afisha-close-btn" onclick="closeAfishaModal(event)">&times;</button>
+            <img src="img/afisha.jpg" alt="Афиша" class="afisha-poster-img">
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
 </body>
 </html>
