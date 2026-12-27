@@ -285,3 +285,54 @@ function initBookNavigation() {
         }
     };
 }
+// ========================================================
+// ЗАЩИЩЁННОЕ ВОСПРОИЗВЕДЕНИЕ АУДИО (БЕЗ ПРЯМЫХ ССЫЛОК)
+// ========================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const STREAM_KEY = new TextEncoder().encode("MVeresk1192_AudioStream_Shield_2026");
+    const protectedAudios = document.querySelectorAll('audio.protected-audio');
+
+    protectedAudios.forEach(audio => {
+        const streamUrl = audio.getAttribute('data-stream');
+        if (!streamUrl) return;
+
+        let isLoaded = false;
+        let isLoading = false;
+
+        const loadAndPlay = async (e) => {
+            if (isLoaded || isLoading) return;
+            if (e) e.preventDefault();
+            isLoading = true;
+
+            try {
+                const response = await fetch(streamUrl);
+                if (!response.ok) throw new Error("Ошибка загрузки трека");
+                const buffer = await response.arrayBuffer();
+                const bytes = new Uint8Array(buffer);
+
+                const keyLen = STREAM_KEY.length;
+                for (let i = 0; i < bytes.length; i++) {
+                    bytes[i] ^= STREAM_KEY[i % keyLen];
+                }
+
+                const blob = new Blob([bytes], { type: 'audio/mpeg' });
+                const blobUrl = URL.createObjectURL(blob);
+
+                audio.src = blobUrl;
+                isLoaded = true;
+                isLoading = false;
+
+                await audio.play();
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+            } catch (err) {
+                isLoading = false;
+                console.error("Не удалось воспроизвести аудио:", err);
+            }
+        };
+
+        audio.addEventListener('play', loadAndPlay);
+        audio.addEventListener('click', (e) => {
+            if (!isLoaded) loadAndPlay(e);
+        });
+    });
+});
