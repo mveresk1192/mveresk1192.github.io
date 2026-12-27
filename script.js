@@ -304,3 +304,33 @@ document.addEventListener('keydown', (e) => {
         if (modal) modal.classList.remove('active');
     }
 });
+// ========================================================
+// ЗАЩИЩЁННОЕ ВОСПРОИЗВЕДЕНИЕ АУДИО (АВТОЗАГРУЗКА В ПАМЯТЬ)
+// ========================================================
+document.addEventListener('DOMContentLoaded', async () => {
+    const STREAM_KEY = new TextEncoder().encode("MVeresk1192_AudioStream_Shield_2026");
+    const protectedAudios = document.querySelectorAll('audio.protected-audio');
+
+    for (const audio of protectedAudios) {
+        const streamUrl = audio.getAttribute('data-stream');
+        if (!streamUrl) continue;
+
+        try {
+            const response = await fetch(streamUrl);
+            if (!response.ok) continue;
+            const buffer = await response.arrayBuffer();
+            const bytes = new Uint8Array(buffer);
+
+            const keyLen = STREAM_KEY.length;
+            for (let i = 0; i < bytes.length; i++) {
+                bytes[i] ^= STREAM_KEY[i % keyLen];
+            }
+
+            const blob = new Blob([bytes], { type: 'audio/mpeg' });
+            const blobUrl = URL.createObjectURL(blob);
+            audio.src = blobUrl;
+        } catch (err) {
+            console.error("Не удалось загрузить аудио:", err);
+        }
+    }
+});
