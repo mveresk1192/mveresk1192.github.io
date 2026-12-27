@@ -27,6 +27,19 @@
             </div>
         </div>
 
+<div class="afisha-trigger-wrap">
+    <button type="button" class="songs-link-btn afisha-btn" onclick="openAfishaModal()">
+        📅 Афиша ближайших встреч
+    </button>
+</div>
+
+<div id="afisha-modal" class="afisha-modal" onclick="closeAfishaModal(event)">
+    <div class="afisha-modal-box">
+        <button type="button" class="afisha-close-btn" onclick="closeAfishaModal(event)">&times;</button>
+        <img src="img/afisha.jpg" alt="Афиша" class="afisha-poster-img">
+    </div>
+</div>
+
                 <div class="books-section">
             <h2>Выберите книгу для чтения:</h2>
             <p class="books-subtitle">
@@ -42,15 +55,15 @@
             
             <div class="books-shelf">
                
-                <a class="shelf-book" title="Читать книгу «Раунд»" href="book1.html">
+                <a class="shelf-book" title="Читать книгу «Раунд»" onclick="checkCode('book1.html', 'РАУНД2021')">
                     <img src="img/Raund.jpg" alt="Код достоверности" class="book-cover">
                 </a>
                 
-                <a class="shelf-book" title="Читать книгу «Код Достоверности»" href="book2.html">
+                <a class="shelf-book" title="Читать книгу «Код Достоверности»" onclick="checkCode('book2.html', 'КОД2023')">
                     <img src="img/KodDostover2023.jpg" alt="Код достоверности" class="book-cover">
                 </a>
                 
-                <a class="shelf-book" title="Читать книгу «Заповедная Зона»" href="book3.html">
+                <a class="shelf-book" title="Читать книгу «Заповедная Зона»" onclick="checkCode('book3.html', 'ЗОНА2024')">
                     <img src="img/Zona.jpg" alt="Заповедная Зона" class="book-cover">
                 </a>
             </div>

@@ -814,3 +814,73 @@ body {
 
 .tooltip-social-btn.yt-color:hover { background: #ef4444 !important; border-color: #ef4444 !important; }
 .tooltip-social-btn.yt-color:hover svg { fill: #0f172a !important; }
+
+/* Кнопка и модальное окно афиши */
+.afisha-trigger-wrap {
+    text-align: center;
+    margin: 25px auto 15px;
+}
+
+.afisha-btn {
+    border-color: rgba(148, 163, 184, 0.45);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
+}
+
+.afisha-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10, 15, 28, 0.85);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.afisha-modal.active {
+    display: flex;
+}
+
+.afisha-modal-box {
+    position: relative;
+    max-width: 92vw;
+    max-height: 90vh;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #0f172a;
+    padding: 6px;
+}
+
+.afisha-poster-img {
+    display: block;
+    max-width: 100%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+}
+
+.afisha-close-btn {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.afisha-close-btn:hover {
+    background: #334155;
+}
